@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DESM Lite Assessment</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+      line-height: 1.6;
+      background: #f8f9fa;
+      color: #212529;
+    }
+    h1, h2, h3 { text-align: center; margin-bottom: 1.5rem; }
+    .section {
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+    .domain {
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      min-height: 400px;
+    }
+    .question { margin: 1.8rem 0; }
+    .likert {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+      min-height: 100px;
+    }
+    .likert label {
+      flex: 1 1 140px;
+      text-align: center;
+      padding: 0.8rem;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.9rem;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .likert input[type="radio"] { display: none; }
+    .likert input[type="radio"]:checked + label {
+      background: #0d6efd;
+      color: white;
+      border-color: #0d6efd;
+      font-weight: bold;
+    }
+    .required-warning {
+      color: #dc3545;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-top: 0.4rem;
+      display: none;
+    }
+    button {
+      display: block;
+      margin: 2rem auto;
+      padding: 1rem 3rem;
+      font-size: 1.2rem;
+      background: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #0b5ed7; }
+    select {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 350px;
+    }
+    .intro { text-align: center; margin-bottom: 2rem; font-style: italic; }
+    footer { text-align: center; margin-top: 5rem; color: #6c757d; font-size: 0.9rem; }
+
+    /* Drag-and-drop */
+    .sortable-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .ranking-item {
+      padding: 1rem;
+      background: #f8f9fa;
+      border-bottom: 1px solid #dee2e6;
+      cursor: move;
+      user-select: none;
+      font-weight: 500;
+    }
+    .ranking-item:hover { background: #e9ecef; }
+    .ranking-item.dragging { opacity: 0.5; background: #0d6efd; color: white; }
+
+    /* Care buttons */
+    .care-likert {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .care-label {
+      flex: 1 1 280px;
+      padding: 1rem;
+      border: 1px solid #ced4da;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+      text-align: center;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .care-label input {
+      margin-right: 0.8rem;
+    }
+    .care-label:hover {
+      background: #f0f6ff;
+      border-color: #0d6efd;
+    }
+    .care-label:has(input:checked) {
+      background: #0d6efd;
+      color: white;
+      border-color: #0d6efd;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>DESM Lite Assessment</h1>
+  <p class="intro">Anonymous survey (10–15 minutes). No personal identifiers collected. Data used only for research.</p>
+
+  <!-- Domain Questions -->
+  <div class="section">
+    <h2>Domain Questions</h2>
+
+    <!-- Domain 0: Environmental / Material -->
+    <div class="domain">
+      <h3>Environmental / Material</h3>
+      <div class="question">
+        <p>My living situation is something that I feel comfortable with.</p>
+        <div class="likert">
+          <input type="radio" name="d0q0" id="d0q0-sa" value="Strongly Agree"><label for="d0q0-sa">Strongly Agree</label>
+          <input type="radio" name="d0q0" id="d0q0-a" value="Agree"><label for="d0q0-a">Agree</label>
+          <input type="radio" name="d0q0" id="d0q0-sa2" value="Somewhat Agree"><label for="d0q0-sa2">Somewhat Agree</label>
+          <input type="radio" name="d0q0" id="d0q0-u" value="Unsure"><label for="d0q0-u">Unsure</label>
+          <input type="radio" name="d0q0" id="d0q0-sd2" value="Somewhat Disagree"><label for="d0q0-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d0q0" id="d0q0-d" value="Disagree"><label for="d0q0-d">Disagree</label>
+          <input type="radio" name="d0q0" id="d0q0-sd" value="Strongly Disagree"><label for="d0q0-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I am able to afford all of the food and clothing I require.</p>
+        <div class="likert">
+          <input type="radio" name="d0q1" id="d0q1-sa" value="Strongly Agree"><label for="d0q1-sa">Strongly Agree</label>
+          <input type="radio" name="d0q1" id="d0q1-a" value="Agree"><label for="d0q1-a">Agree</label>
+          <input type="radio" name="d0q1" id="d0q1-sa2" value="Somewhat Agree"><label for="d0q1-sa2">Somewhat Agree</label>
+          <input type="radio" name="d0q1" id="d0q1-u" value="Unsure"><label for="d0q1-u">Unsure</label>
+          <input type="radio" name="d0q1" id="d0q1-sd2" value="Somewhat Disagree"><label for="d0q1-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d0q1" id="d0q1-d" value="Disagree"><label for="d0q1-d">Disagree</label>
+          <input type="radio" name="d0q1" id="d0q1-sd" value="Strongly Disagree"><label for="d0q1-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I am able to get to all the places I need to go.</p>
+        <div class="likert">
+          <input type="radio" name="d0q2" id="d0q2-sa" value="Strongly Agree"><label for="d0q2-sa">Strongly Agree</label>
+          <input type="radio" name="d0q2" id="d0q2-a" value="Agree"><label for="d0q2-a">Agree</label>
+          <input type="radio" name="d0q2" id="d0q2-sa2" value="Somewhat Agree"><label for="d0q2-sa2">Somewhat Agree</label>
+          <input type="radio" name="d0q2" id="d0q2-u" value="Unsure"><label for="d0q2-u">Unsure</label>
+          <input type="radio" name="d0q2" id="d0q2-sd2" value="Somewhat Disagree"><label for="d0q2-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d0q2" id="d0q2-d" value="Disagree"><label for="d0q2-d">Disagree</label>
+          <input type="radio" name="d0q2" id="d0q2-sd" value="Strongly Disagree"><label for="d0q2-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I am comfortable with how I meet my material needs (family provider, work, disability).</p>
+        <div class="likert">
+          <input type="radio" name="d0q3" id="d0q3-sa" value="Strongly Agree"><label for="d0q3-sa">Strongly Agree</label>
+          <input type="radio" name="d0q3" id="d0q3-a" value="Agree"><label for="d0q3-a">Agree</label>
+          <input type="radio" name="d0q3" id="d0q3-sa2" value="Somewhat Agree"><label for="d0q3-sa2">Somewhat Agree</label>
+          <input type="radio" name="d0q3" id="d0q3-u" value="Unsure"><label for="d0q3-u">Unsure</label>
+          <input type="radio" name="d0q3" id="d0q3-sd2" value="Somewhat Disagree"><label for="d0q3-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d0q3" id="d0q3-d" value="Disagree"><label for="d0q3-d">Disagree</label>
+          <input type="radio" name="d0q3" id="d0q3-sd" value="Strongly Disagree"><label for="d0q3-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel that I am in a good place financially.</p>
+        <div class="likert">
+          <input type="radio" name="d0q4" id="d0q4-sa" value="Strongly Agree"><label for="d0q4-sa">Strongly Agree</label>
+          <input type="radio" name="d0q4" id="d0q4-a" value="Agree"><label for="d0q4-a">Agree</label>
+          <input type="radio" name="d0q4" id="d0q4-sa2" value="Somewhat Agree"><label for="d0q4-sa2">Somewhat Agree</label>
+          <input type="radio" name="d0q4" id="d0q4-u" value="Unsure"><label for="d0q4-u">Unsure</label>
+          <input type="radio" name="d0q4" id="d0q4-sd2" value="Somewhat Disagree"><label for="d0q4-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d0q4" id="d0q4-d" value="Disagree"><label for="d0q4-d">Disagree</label>
+          <input type="radio" name="d0q4" id="d0q4-sd" value="Strongly Disagree"><label for="d0q4-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel as if others judge me based on my material possessions (clothing, car, etc).</p>
+        <div class="likert">
+          <input type="radio" name="d0q5" id="d0q5-sa" value="Strongly Agree"><label for="d0q5-sa">Strongly Agree</label>
+          <input type="radio" name="d0q5" id="d0q5-a" value="Agree"><label for="d0q5-a">Agree</label>
+          <input type="radio" name="d0q5" id="d0q5-sa2" value="Somewhat Agree"><label for="d0q5-sa2">Somewhat Agree</label>
+          <input type="radio" name="d0q5" id="d0q5-u" value="Unsure"><label for="d0q5-u">Unsure</label>
+          <input type="radio" name="d0q5" id="d0q5-sd2" value="Somewhat Disagree"><label for="d0q5-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d0q5" id="d0q5-d" value="Disagree"><label for="d0q5-d">Disagree</label>
+          <input type="radio" name="d0q5" id="d0q5-sd" value="Strongly Disagree"><label for="d0q5-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <!-- Strongest/most important -->
+      <div class="question">
+        <p>Which statement felt strongest/most important to you in this domain?</p>
+        <select name="d0-strongest" class="strongest-select" required>
+          <option value="">Select one</option>
+          <option value="0">My living situation is something that I feel comfortable with.</option>
+          <option value="1">I am able to afford all of the food and clothing I require.</option>
+          <option value="2">I am able to get to all the places I need to go.</option>
+          <option value="3">I am comfortable with how I meet my material needs (family provider, work, disability).</option>
+          <option value="4">I feel that I am in a good place financially.</option>
+          <option value="5">I feel as if others judge me based on my material possessions (clothing, car, etc).</option>
+        </select>
+        <div class="required-warning">Required</div>
+      </div>
+      <!-- Care level -->
+      <div class="question">
+        <p>How do you feel about how much you care about these things?</p>
+        <div class="likert care-likert">
+          <label class="care-label">
+            <input type="radio" name="d0-care" value="fine">
+            <span>I am fine with how much I care about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d0-care" value="more">
+            <span>I wish I cared MORE about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d0-care" value="less">
+            <span>I wish I cared LESS about these things.</span>
+          </label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+    </div>
+
+    <!-- Physical / Somatic -->
+    <div class="domain">
+      <h3>Physical / Somatic</h3>
+      <div class="question">
+        <p>I am comfortable with my appearance.</p>
+        <div class="likert">
+          <input type="radio" name="d1q0" id="d1q0-sa" value="Strongly Agree"><label for="d1q0-sa">Strongly Agree</label>
+          <input type="radio" name="d1q0" id="d1q0-a" value="Agree"><label for="d1q0-a">Agree</label>
+          <input type="radio" name="d1q0" id="d1q0-sa2" value="Somewhat Agree"><label for="d1q0-sa2">Somewhat Agree</label>
+          <input type="radio" name="d1q0" id="d1q0-u" value="Unsure"><label for="d1q0-u">Unsure</label>
+          <input type="radio" name="d1q0" id="d1q0-sd2" value="Somewhat Disagree"><label for="d1q0-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d1q0" id="d1q0-d" value="Disagree"><label for="d1q0-d">Disagree</label>
+          <input type="radio" name="d1q0" id="d1q0-sd" value="Strongly Disagree"><label for="d1q0-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I am able to perform all of the activities I need to with little pain or effort.</p>
+        <div class="likert">
+          <input type="radio" name="d1q1" id="d1q1-sa" value="Strongly Agree"><label for="d1q1-sa">Strongly Agree</label>
+          <input type="radio" name="d1q1" id="d1q1-a" value="Agree"><label for="d1q1-a">Agree</label>
+          <input type="radio" name="d1q1" id="d1q1-sa2" value="Somewhat Agree"><label for="d1q1-sa2">Somewhat Agree</label>
+          <input type="radio" name="d1q1" id="d1q1-u" value="Unsure"><label for="d1q1-u">Unsure</label>
+          <input type="radio" name="d1q1" id="d1q1-sd2" value="Somewhat Disagree"><label for="d1q1-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d1q1" id="d1q1-d" value="Disagree"><label for="d1q1-d">Disagree</label>
+          <input type="radio" name="d1q1" id="d1q1-sd" value="Strongly Disagree"><label for="d1q1-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>Overall I feel like I am in good health.</p>
+        <div class="likert">
+          <input type="radio" name="d1q2" id="d1q2-sa" value="Strongly Agree"><label for="d1q2-sa">Strongly Agree</label>
+          <input type="radio" name="d1q2" id="d1q2-a" value="Agree"><label for="d1q2-a">Agree</label>
+          <input type="radio" name="d1q2" id="d1q2-sa2" value="Somewhat Agree"><label for="d1q2-sa2">Somewhat Agree</label>
+          <input type="radio" name="d1q2" id="d1q2-u" value="Unsure"><label for="d1q2-u">Unsure</label>
+          <input type="radio" name="d1q2" id="d1q2-sd2" value="Somewhat Disagree"><label for="d1q2-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d1q2" id="d1q2-d" value="Disagree"><label for="d1q2-d">Disagree</label>
+          <input type="radio" name="d1q2" id="d1q2-sd" value="Strongly Disagree"><label for="d1q2-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I am able to do things that bring me pleasure physically.</p>
+        <div class="likert">
+          <input type="radio" name="d1q3" id="d1q3-sa" value="Strongly Agree"><label for="d1q3-sa">Strongly Agree</label>
+          <input type="radio" name="d1q3" id="d1q3-a" value="Agree"><label for="d1q3-a">Agree</label>
+          <input type="radio" name="d1q3" id="d1q3-sa2" value="Somewhat Agree"><label for="d1q3-sa2">Somewhat Agree</label>
+          <input type="radio" name="d1q3" id="d1q3-u" value="Unsure"><label for="d1q3-u">Unsure</label>
+          <input type="radio" name="d1q3" id="d1q3-sd2" value="Somewhat Disagree"><label for="d1q3-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d1q3" id="d1q3-d" value="Disagree"><label for="d1q3-d">Disagree</label>
+          <input type="radio" name="d1q3" id="d1q3-sd" value="Strongly Disagree"><label for="d1q3-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I am confident in my physical self.</p>
+        <div class="likert">
+          <input type="radio" name="d1q4" id="d1q4-sa" value="Strongly Agree"><label for="d1q4-sa">Strongly Agree</label>
+          <input type="radio" name="d1q4" id="d1q4-a" value="Agree"><label for="d1q4-a">Agree</label>
+          <input type="radio" name="d1q4" id="d1q4-sa2" value="Somewhat Agree"><label for="d1q4-sa2">Somewhat Agree</label>
+          <input type="radio" name="d1q4" id="d1q4-u" value="Unsure"><label for="d1q4-u">Unsure</label>
+          <input type="radio" name="d1q4" id="d1q4-sd2" value="Somewhat Disagree"><label for="d1q4-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d1q4" id="d1q4-d" value="Disagree"><label for="d1q4-d">Disagree</label>
+          <input type="radio" name="d1q4" id="d1q4-sd" value="Strongly Disagree"><label for="d1q4-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel as if others judge me by my physical ability or appearance.</p>
+        <div class="likert">
+          <input type="radio" name="d1q5" id="d1q5-sa" value="Strongly Agree"><label for="d1q5-sa">Strongly Agree</label>
+          <input type="radio" name="d1q5" id="d1q5-a" value="Agree"><label for="d1q5-a">Agree</label>
+          <input type="radio" name="d1q5" id="d1q5-sa2" value="Somewhat Agree"><label for="d1q5-sa2">Somewhat Agree</label>
+          <input type="radio" name="d1q5" id="d1q5-u" value="Unsure"><label for="d1q5-u">Unsure</label>
+          <input type="radio" name="d1q5" id="d1q5-sd2" value="Somewhat Disagree"><label for="d1q5-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d1q5" id="d1q5-d" value="Disagree"><label for="d1q5-d">Disagree</label>
+          <input type="radio" name="d1q5" id="d1q5-sd" value="Strongly Disagree"><label for="d1q5-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <!-- Strongest -->
+      <div class="question">
+        <p>Which statement felt strongest/most important to you in this domain?</p>
+        <select name="d1-strongest" class="strongest-select" required>
+          <option value="">Select one</option>
+          <option value="0">I am comfortable with my appearance.</option>
+          <option value="1">I am able to perform all of the activities I need to with little pain or effort.</option>
+          <option value="2">Overall I feel like I am in good health.</option>
+          <option value="3">I am able to do things that bring me pleasure physically.</option>
+          <option value="4">I am confident in my physical self.</option>
+          <option value="5">I feel as if others judge me by my physical ability or appearance.</option>
+        </select>
+        <div class="required-warning">Required</div>
+      </div>
+      <!-- Care -->
+      <div class="question">
+        <p>How do you feel about how much you care about these things?</p>
+        <div class="likert care-likert">
+          <label class="care-label">
+            <input type="radio" name="d1-care" value="fine">
+            <span>I am fine with how much I care about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d1-care" value="more">
+            <span>I wish I cared MORE about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d1-care" value="less">
+            <span>I wish I cared LESS about these things.</span>
+          </label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+    </div>
+
+    <!-- Relational / Social -->
+    <div class="domain">
+      <h3>Relational / Social</h3>
+      <div class="question">
+        <p>I have a strong relationship with my family.</p>
+        <div class="likert">
+          <input type="radio" name="d2q0" id="d2q0-sa" value="Strongly Agree"><label for="d2q0-sa">Strongly Agree</label>
+          <input type="radio" name="d2q0" id="d2q0-a" value="Agree"><label for="d2q0-a">Agree</label>
+          <input type="radio" name="d2q0" id="d2q0-sa2" value="Somewhat Agree"><label for="d2q0-sa2">Somewhat Agree</label>
+          <input type="radio" name="d2q0" id="d2q0-u" value="Unsure"><label for="d2q0-u">Unsure</label>
+          <input type="radio" name="d2q0" id="d2q0-sd2" value="Somewhat Disagree"><label for="d2q0-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d2q0" id="d2q0-d" value="Disagree"><label for="d2q0-d">Disagree</label>
+          <input type="radio" name="d2q0" id="d2q0-sd" value="Strongly Disagree"><label for="d2q0-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I can form relationships with people other than my family (coworkers, classmates, etc.).</p>
+        <div class="likert">
+          <input type="radio" name="d2q1" id="d2q1-sa" value="Strongly Agree"><label for="d2q1-sa">Strongly Agree</label>
+          <input type="radio" name="d2q1" id="d2q1-a" value="Agree"><label for="d2q1-a">Agree</label>
+          <input type="radio" name="d2q1" id="d2q1-sa2" value="Somewhat Agree"><label for="d2q1-sa2">Somewhat Agree</label>
+          <input type="radio" name="d2q1" id="d2q1-u" value="Unsure"><label for="d2q1-u">Unsure</label>
+          <input type="radio" name="d2q1" id="d2q1-sd2" value="Somewhat Disagree"><label for="d2q1-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d2q1" id="d2q1-d" value="Disagree"><label for="d2q1-d">Disagree</label>
+          <input type="radio" name="d2q1" id="d2q1-sd" value="Strongly Disagree"><label for="d2q1-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>My relationship with my significant other is strong.</p>
+        <div class="likert">
+          <input type="radio" name="d2q2" id="d2q2-sa" value="Strongly Agree"><label for="d2q2-sa">Strongly Agree</label>
+          <input type="radio" name="d2q2" id="d2q2-a" value="Agree"><label for="d2q2-a">Agree</label>
+          <input type="radio" name="d2q2" id="d2q2-sa2" value="Somewhat Agree"><label for="d2q2-sa2">Somewhat Agree</label>
+          <input type="radio" name="d2q2" id="d2q2-u" value="Unsure"><label for="d2q2-u">Unsure</label>
+          <input type="radio" name="d2q2" id="d2q2-sd2" value="Somewhat Disagree"><label for="d2q2-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d2q2" id="d2q2-d" value="Disagree"><label for="d2q2-d">Disagree</label>
+          <input type="radio" name="d2q2" id="d2q2-sd" value="Strongly Disagree"><label for="d2q2-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I can count on the people in my life.</p>
+        <div class="likert">
+          <input type="radio" name="d2q3" id="d2q3-sa" value="Strongly Agree"><label for="d2q3-sa">Strongly Agree</label>
+          <input type="radio" name="d2q3" id="d2q3-a" value="Agree"><label for="d2q3-a">Agree</label>
+          <input type="radio" name="d2q3" id="d2q3-sa2" value="Somewhat Agree"><label for="d2q3-sa2">Somewhat Agree</label>
+          <input type="radio" name="d2q3" id="d2q3-u" value="Unsure"><label for="d2q3-u">Unsure</label>
+          <input type="radio" name="d2q3" id="d2q3-sd2" value="Somewhat Disagree"><label for="d2q3-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d2q3" id="d2q3-d" value="Disagree"><label for="d2q3-d">Disagree</label>
+          <input type="radio" name="d2q3" id="d2q3-sd" value="Strongly Disagree"><label for="d2q3-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel like I have enough support and people I can trust.</p>
+        <div class="likert">
+          <input type="radio" name="d2q4" id="d2q4-sa" value="Strongly Agree"><label for="d2q4-sa">Strongly Agree</label>
+          <input type="radio" name="d2q4" id="d2q4-a" value="Agree"><label for="d2q4-a">Agree</label>
+          <input type="radio" name="d2q4" id="d2q4-sa2" value="Somewhat Agree"><label for="d2q4-sa2">Somewhat Agree</label>
+          <input type="radio" name="d2q4" id="d2q4-u" value="Unsure"><label for="d2q4-u">Unsure</label>
+          <input type="radio" name="d2q4" id="d2q4-sd2" value="Somewhat Disagree"><label for="d2q4-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d2q4" id="d2q4-d" value="Disagree"><label for="d2q4-d">Disagree</label>
+          <input type="radio" name="d2q4" id="d2q4-sd" value="Strongly Disagree"><label for="d2q4-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel if others judge me by the quality and number of my relationships.</p>
+        <div class="likert">
+          <input type="radio" name="d2q5" id="d2q5-sa" value="Strongly Agree"><label for="d2q5-sa">Strongly Agree</label>
+          <input type="radio" name="d2q5" id="d2q5-a" value="Agree"><label for="d2q5-a">Agree</label>
+          <input type="radio" name="d2q5" id="d2q5-sa2" value="Somewhat Agree"><label for="d2q5-sa2">Somewhat Agree</label>
+          <input type="radio" name="d2q5" id="d2q5-u" value="Unsure"><label for="d2q5-u">Unsure</label>
+          <input type="radio" name="d2q5" id="d2q5-sd2" value="Somewhat Disagree"><label for="d2q5-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d2q5" id="d2q5-d" value="Disagree"><label for="d2q5-d">Disagree</label>
+          <input type="radio" name="d2q5" id="d2q5-sd" value="Strongly Disagree"><label for="d2q5-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <!-- Strongest -->
+      <div class="question">
+        <p>Which statement felt strongest/most important to you in this domain?</p>
+        <select name="d2-strongest" class="strongest-select" required>
+          <option value="">Select one</option>
+          <option value="0">I have a strong relationship with my family.</option>
+          <option value="1">I can form relationships with people other than my family (coworkers, classmates, etc.).</option>
+          <option value="2">My relationship with my significant other is strong.</option>
+          <option value="3">I can count on the people in my life.</option>
+          <option value="4">I feel like I have enough support and people I can trust.</option>
+          <option value="5">I feel if others judge me by the quality and number of my relationships.</option>
+        </select>
+        <div class="required-warning">Required</div>
+      </div>
+      <!-- Care -->
+      <div class="question">
+        <p>How do you feel about how much you care about these things?</p>
+        <div class="likert care-likert">
+          <label class="care-label">
+            <input type="radio" name="d2-care" value="fine">
+            <span>I am fine with how much I care about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d2-care" value="more">
+            <span>I wish I cared MORE about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d2-care" value="less">
+            <span>I wish I cared LESS about these things.</span>
+          </label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+    </div>
+
+    <!-- Cognitive / Intellectual -->
+    <div class="domain">
+      <h3>Cognitive / Intellectual</h3>
+      <div class="question">
+        <p>I am comfortable with my ability to learn and understand new information.</p>
+        <div class="likert">
+          <input type="radio" name="d3q0" id="d3q0-sa" value="Strongly Agree"><label for="d3q0-sa">Strongly Agree</label>
+          <input type="radio" name="d3q0" id="d3q0-a" value="Agree"><label for="d3q0-a">Agree</label>
+          <input type="radio" name="d3q0" id="d3q0-sa2" value="Somewhat Agree"><label for="d3q0-sa2">Somewhat Agree</label>
+          <input type="radio" name="d3q0" id="d3q0-u" value="Unsure"><label for="d3q0-u">Unsure</label>
+          <input type="radio" name="d3q0" id="d3q0-sd2" value="Somewhat Disagree"><label for="d3q0-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d3q0" id="d3q0-d" value="Disagree"><label for="d3q0-d">Disagree</label>
+          <input type="radio" name="d3q0" id="d3q0-sd" value="Strongly Disagree"><label for="d3q0-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I am able to solve problems in my life if it is required.</p>
+        <div class="likert">
+          <input type="radio" name="d3q1" id="d3q1-sa" value="Strongly Agree"><label for="d3q1-sa">Strongly Agree</label>
+          <input type="radio" name="d3q1" id="d3q1-a" value="Agree"><label for="d3q1-a">Agree</label>
+          <input type="radio" name="d3q1" id="d3q1-sa2" value="Somewhat Agree"><label for="d3q1-sa2">Somewhat Agree</label>
+          <input type="radio" name="d3q1" id="d3q1-u" value="Unsure"><label for="d3q1-u">Unsure</label>
+          <input type="radio" name="d3q1" id="d3q1-sd2" value="Somewhat Disagree"><label for="d3q1-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d3q1" id="d3q1-d" value="Disagree"><label for="d3q1-d">Disagree</label>
+          <input type="radio" name="d3q1" id="d3q1-sd" value="Strongly Disagree"><label for="d3q1-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel like I am a creative person.</p>
+        <div class="likert">
+          <input type="radio" name="d3q2" id="d3q2-sa" value="Strongly Agree"><label for="d3q2-sa">Strongly Agree</label>
+          <input type="radio" name="d3q2" id="d3q2-a" value="Agree"><label for="d3q2-a">Agree</label>
+          <input type="radio" name="d3q2" id="d3q2-sa2" value="Somewhat Agree"><label for="d3q2-sa2">Somewhat Agree</label>
+          <input type="radio" name="d3q2" id="d3q2-u" value="Unsure"><label for="d3q2-u">Unsure</label>
+          <input type="radio" name="d3q2" id="d3q2-sd2" value="Somewhat Disagree"><label for="d3q2-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d3q2" id="d3q2-d" value="Disagree"><label for="d3q2-d">Disagree</label>
+          <input type="radio" name="d3q2" id="d3q2-sd" value="Strongly Disagree"><label for="d3q2-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I have a good sense of humor.</p>
+        <div class="likert">
+          <input type="radio" name="d3q3" id="d3q3-sa" value="Strongly Agree"><label for="d3q3-sa">Strongly Agree</label>
+          <input type="radio" name="d3q3" id="d3q3-a" value="Agree"><label for="d3q3-a">Agree</label>
+          <input type="radio" name="d3q3" id="d3q3-sa2" value="Somewhat Agree"><label for="d3q3-sa2">Somewhat Agree</label>
+          <input type="radio" name="d3q3" id="d3q3-u" value="Unsure"><label for="d3q3-u">Unsure</label>
+          <input type="radio" name="d3q3" id="d3q3-sd2" value="Somewhat Disagree"><label for="d3q3-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d3q3" id="d3q3-d" value="Disagree"><label for="d3q3-d">Disagree</label>
+          <input type="radio" name="d3q3" id="d3q3-sd" value="Strongly Disagree"><label for="d3q3-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel like I am an intelligent person.</p>
+        <div class="likert">
+          <input type="radio" name="d3q4" id="d3q4-sa" value="Strongly Agree"><label for="d3q4-sa">Strongly Agree</label>
+          <input type="radio" name="d3q4" id="d3q4-a" value="Agree"><label for="d3q4-a">Agree</label>
+          <input type="radio" name="d3q4" id="d3q4-sa2" value="Somewhat Agree"><label for="d3q4-sa2">Somewhat Agree</label>
+          <input type="radio" name="d3q4" id="d3q4-u" value="Unsure"><label for="d3q4-u">Unsure</label>
+          <input type="radio" name="d3q4" id="d3q4-sd2" value="Somewhat Disagree"><label for="d3q4-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d3q4" id="d3q4-d" value="Disagree"><label for="d3q4-d">Disagree</label>
+          <input type="radio" name="d3q4" id="d3q4-sd" value="Strongly Disagree"><label for="d3q4-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel as if others judge me based on my intelligence/creativity.</p>
+        <div class="likert">
+          <input type="radio" name="d3q5" id="d3q5-sa" value="Strongly Agree"><label for="d3q5-sa">Strongly Agree</label>
+          <input type="radio" name="d3q5" id="d3q5-a" value="Agree"><label for="d3q5-a">Agree</label>
+          <input type="radio" name="d3q5" id="d3q5-sa2" value="Somewhat Agree"><label for="d3q5-sa2">Somewhat Agree</label>
+          <input type="radio" name="d3q5" id="d3q5-u" value="Unsure"><label for="d3q5-u">Unsure</label>
+          <input type="radio" name="d3q5" id="d3q5-sd2" value="Somewhat Disagree"><label for="d3q5-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d3q5" id="d3q5-d" value="Disagree"><label for="d3q5-d">Disagree</label>
+          <input type="radio" name="d3q5" id="d3q5-sd" value="Strongly Disagree"><label for="d3q5-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>Which statement felt strongest/most important to you in this domain?</p>
+        <select name="d3-strongest" class="strongest-select" required>
+          <option value="">Select one</option>
+          <option value="0">I am comfortable with my ability to learn and understand new information.</option>
+          <option value="1">I am able to solve problems in my life if it is required.</option>
+          <option value="2">I feel like I am a creative person.</option>
+          <option value="3">I have a good sense of humor.</option>
+          <option value="4">I feel like I am an intelligent person.</option>
+          <option value="5">I feel as if others judge me based on my intelligence/creativity.</option>
+        </select>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>How do you feel about how much you care about these things?</p>
+        <div class="likert care-likert">
+          <label class="care-label">
+            <input type="radio" name="d3-care" value="fine">
+            <span>I am fine with how much I care about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d3-care" value="more">
+            <span>I wish I cared MORE about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d3-care" value="less">
+            <span>I wish I cared LESS about these things.</span>
+          </label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+    </div>
+
+    <!-- Belief / Existential -->
+    <div class="domain">
+      <h3>Belief / Existential</h3>
+      <div class="question">
+        <p>I am confident in the decisions that I make.</p>
+        <div class="likert">
+          <input type="radio" name="d4q0" id="d4q0-sa" value="Strongly Agree"><label for="d4q0-sa">Strongly Agree</label>
+          <input type="radio" name="d4q0" id="d4q0-a" value="Agree"><label for="d4q0-a">Agree</label>
+          <input type="radio" name="d4q0" id="d4q0-sa2" value="Somewhat Agree"><label for="d4q0-sa2">Somewhat Agree</label>
+          <input type="radio" name="d4q0" id="d4q0-u" value="Unsure"><label for="d4q0-u">Unsure</label>
+          <input type="radio" name="d4q0" id="d4q0-sd2" value="Somewhat Disagree"><label for="d4q0-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d4q0" id="d4q0-d" value="Disagree"><label for="d4q0-d">Disagree</label>
+          <input type="radio" name="d4q0" id="d4q0-sd" value="Strongly Disagree"><label for="d4q0-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I have a set of beliefs about the way that people should behave.</p>
+        <div class="likert">
+          <input type="radio" name="d4q1" id="d4q1-sa" value="Strongly Agree"><label for="d4q1-sa">Strongly Agree</label>
+          <input type="radio" name="d4q1" id="d4q1-a" value="Agree"><label for="d4q1-a">Agree</label>
+          <input type="radio" name="d4q1" id="d4q1-sa2" value="Somewhat Agree"><label for="d4q1-sa2">Somewhat Agree</label>
+          <input type="radio" name="d4q1" id="d4q1-u" value="Unsure"><label for="d4q1-u">Unsure</label>
+          <input type="radio" name="d4q1" id="d4q1-sd2" value="Somewhat Disagree"><label for="d4q1-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d4q1" id="d4q1-d" value="Disagree"><label for="d4q1-d">Disagree</label>
+          <input type="radio" name="d4q1" id="d4q1-sd" value="Strongly Disagree"><label for="d4q1-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I am comfortable with what I believe happens after death.</p>
+        <div class="likert">
+          <input type="radio" name="d4q2" id="d4q2-sa" value="Strongly Agree"><label for="d4q2-sa">Strongly Agree</label>
+          <input type="radio" name="d4q2" id="d4q2-a" value="Agree"><label for="d4q2-a">Agree</label>
+          <input type="radio" name="d4q2" id="d4q2-sa2" value="Somewhat Agree"><label for="d4q2-sa2">Somewhat Agree</label>
+          <input type="radio" name="d4q2" id="d4q2-u" value="Unsure"><label for="d4q2-u">Unsure</label>
+          <input type="radio" name="d4q2" id="d4q2-sd2" value="Somewhat Disagree"><label for="d4q2-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d4q2" id="d4q2-d" value="Disagree"><label for="d4q2-d">Disagree</label>
+          <input type="radio" name="d4q2" id="d4q2-sd" value="Strongly Disagree"><label for="d4q2-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I believe there is more to life than just surviving.</p>
+        <div class="likert">
+          <input type="radio" name="d4q3" id="d4q3-sa" value="Strongly Agree"><label for="d4q3-sa">Strongly Agree</label>
+          <input type="radio" name="d4q3" id="d4q3-a" value="Agree"><label for="d4q3-a">Agree</label>
+          <input type="radio" name="d4q3" id="d4q3-sa2" value="Somewhat Agree"><label for="d4q3-sa2">Somewhat Agree</label>
+          <input type="radio" name="d4q3" id="d4q3-u" value="Unsure"><label for="d4q3-u">Unsure</label>
+          <input type="radio" name="d4q3" id="d4q3-sd2" value="Somewhat Disagree"><label for="d4q3-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d4q3" id="d4q3-d" value="Disagree"><label for="d4q3-d">Disagree</label>
+          <input type="radio" name="d4q3" id="d4q3-sd" value="Strongly Disagree"><label for="d4q3-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>The choices I make show who I am.</p>
+        <div class="likert">
+          <input type="radio" name="d4q4" id="d4q4-sa" value="Strongly Agree"><label for="d4q4-sa">Strongly Agree</label>
+          <input type="radio" name="d4q4" id="d4q4-a" value="Agree"><label for="d4q4-a">Agree</label>
+          <input type="radio" name="d4q4" id="d4q4-sa2" value="Somewhat Agree"><label for="d4q4-sa2">Somewhat Agree</label>
+          <input type="radio" name="d4q4" id="d4q4-u" value="Unsure"><label for="d4q4-u">Unsure</label>
+          <input type="radio" name="d4q4" id="d4q4-sd2" value="Somewhat Disagree"><label for="d4q4-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d4q4" id="d4q4-d" value="Disagree"><label for="d4q4-d">Disagree</label>
+          <input type="radio" name="d4q4" id="d4q4-sd" value="Strongly Disagree"><label for="d4q4-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>I feel as if others judge me based on the things I believe.</p>
+        <div class="likert">
+          <input type="radio" name="d4q5" id="d4q5-sa" value="Strongly Agree"><label for="d4q5-sa">Strongly Agree</label>
+          <input type="radio" name="d4q5" id="d4q5-a" value="Agree"><label for="d4q5-a">Agree</label>
+          <input type="radio" name="d4q5" id="d4q5-sa2" value="Somewhat Agree"><label for="d4q5-sa2">Somewhat Agree</label>
+          <input type="radio" name="d4q5" id="d4q5-u" value="Unsure"><label for="d4q5-u">Unsure</label>
+          <input type="radio" name="d4q5" id="d4q5-sd2" value="Somewhat Disagree"><label for="d4q5-sd2">Somewhat Disagree</label>
+          <input type="radio" name="d4q5" id="d4q5-d" value="Disagree"><label for="d4q5-d">Disagree</label>
+          <input type="radio" name="d4q5" id="d4q5-sd" value="Strongly Disagree"><label for="d4q5-sd">Strongly Disagree</label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>Which statement felt strongest/most important to you in this domain?</p>
+        <select name="d4-strongest" class="strongest-select" required>
+          <option value="">Select one</option>
+          <option value="0">I am confident in the decisions that I make.</option>
+          <option value="1">I have a set of beliefs about the way that people should behave.</option>
+          <option value="2">I am comfortable with what I believe happens after death.</option>
+          <option value="3">I believe there is more to life than just surviving.</option>
+          <option value="4">The choices I make show who I am.</option>
+          <option value="5">I feel as if others judge me based on the things I believe.</option>
+        </select>
+        <div class="required-warning">Required</div>
+      </div>
+      <div class="question">
+        <p>How do you feel about how much you care about these things?</p>
+        <div class="likert care-likert">
+          <label class="care-label">
+            <input type="radio" name="d4-care" value="fine">
+            <span>I am fine with how much I care about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d4-care" value="more">
+            <span>I wish I cared MORE about these things.</span>
+          </label>
+          <label class="care-label">
+            <input type="radio" name="d4-care" value="less">
+            <span>I wish I cared LESS about these things.</span>
+          </label>
+        </div>
+        <div class="required-warning">Required</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHQ-9 -->
+  <div class="section">
+    <h2>PHQ-9 (Over the last 2 weeks, how often have you been bothered by any of the following problems?)</h2>
+    <div class="question">
+      <p>1. Little interest or pleasure in doing things</p>
+      <div class="likert">
+        <input type="radio" name="phq0" id="phq0-0" value="0"><label for="phq0-0">Not at all</label>
+        <input type="radio" name="phq0" id="phq0-1" value="1"><label for="phq0-1">Several days</label>
+        <input type="radio" name="phq0" id="phq0-2" value="2"><label for="phq0-2">More than half the days</label>
+        <input type="radio" name="phq0" id="phq0-3" value="3"><label for="phq0-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>2. Feeling down, depressed, or hopeless</p>
+      <div class="likert">
+        <input type="radio" name="phq1" id="phq1-0" value="0"><label for="phq1-0">Not at all</label>
+        <input type="radio" name="phq1" id="phq1-1" value="1"><label for="phq1-1">Several days</label>
+        <input type="radio" name="phq1" id="phq1-2" value="2"><label for="phq1-2">More than half the days</label>
+        <input type="radio" name="phq1" id="phq1-3" value="3"><label for="phq1-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>3. Trouble falling or staying asleep, or sleeping too much</p>
+      <div class="likert">
+        <input type="radio" name="phq2" id="phq2-0" value="0"><label for="phq2-0">Not at all</label>
+        <input type="radio" name="phq2" id="phq2-1" value="1"><label for="phq2-1">Several days</label>
+        <input type="radio" name="phq2" id="phq2-2" value="2"><label for="phq2-2">More than half the days</label>
+        <input type="radio" name="phq2" id="phq2-3" value="3"><label for="phq2-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>4. Feeling tired or having little energy</p>
+      <div class="likert">
+        <input type="radio" name="phq3" id="phq3-0" value="0"><label for="phq3-0">Not at all</label>
+        <input type="radio" name="phq3" id="phq3-1" value="1"><label for="phq3-1">Several days</label>
+        <input type="radio" name="phq3" id="phq3-2" value="2"><label for="phq3-2">More than half the days</label>
+        <input type="radio" name="phq3" id="phq3-3" value="3"><label for="phq3-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>5. Poor appetite or overeating</p>
+      <div class="likert">
+        <input type="radio" name="phq4" id="phq4-0" value="0"><label for="phq4-0">Not at all</label>
+        <input type="radio" name="phq4" id="phq4-1" value="1"><label for="phq4-1">Several days</label>
+        <input type="radio" name="phq4" id="phq4-2" value="2"><label for="phq4-2">More than half the days</label>
+        <input type="radio" name="phq4" id="phq4-3" value="3"><label for="phq4-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>6. Feeling bad about yourself — or that you are a failure or have let yourself or your family down</p>
+      <div class="likert">
+        <input type="radio" name="phq5" id="phq5-0" value="0"><label for="phq5-0">Not at all</label>
+        <input type="radio" name="phq5" id="phq5-1" value="1"><label for="phq5-1">Several days</label>
+        <input type="radio" name="phq5" id="phq5-2" value="2"><label for="phq5-2">More than half the days</label>
+        <input type="radio" name="phq5" id="phq5-3" value="3"><label for="phq5-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>7. Trouble concentrating on things, such as reading the newspaper or watching television</p>
+      <div class="likert">
+        <input type="radio" name="phq6" id="phq6-0" value="0"><label for="phq6-0">Not at all</label>
+        <input type="radio" name="phq6" id="phq6-1" value="1"><label for="phq6-1">Several days</label>
+        <input type="radio" name="phq6" id="phq6-2" value="2"><label for="phq6-2">More than half the days</label>
+        <input type="radio" name="phq6" id="phq6-3" value="3"><label for="phq6-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>8. Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual</p>
+      <div class="likert">
+        <input type="radio" name="phq7" id="phq7-0" value="0"><label for="phq7-0">Not at all</label>
+        <input type="radio" name="phq7" id="phq7-1" value="1"><label for="phq7-1">Several days</label>
+        <input type="radio" name="phq7" id="phq7-2" value="2"><label for="phq7-2">More than half the days</label>
+        <input type="radio" name="phq7" id="phq7-3" value="3"><label for="phq7-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>9. Thoughts that you would be better off dead or of hurting yourself in some way</p>
+      <div class="likert">
+        <input type="radio" name="phq8" id="phq8-0" value="0"><label for="phq8-0">Not at all</label>
+        <input type="radio" name="phq8" id="phq8-1" value="1"><label for="phq8-1">Several days</label>
+        <input type="radio" name="phq8" id="phq8-2" value="2"><label for="phq8-2">More than half the days</label>
+        <input type="radio" name="phq8" id="phq8-3" value="3"><label for="phq8-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+  </div>
+
+  <!-- GAD-7 -->
+  <div class="section">
+    <h2>GAD-7 (Over the last 2 weeks, how often have you been bothered by any of the following problems?)</h2>
+    <div class="question">
+      <p>1. Feeling nervous, anxious, or on edge</p>
+      <div class="likert">
+        <input type="radio" name="gad0" id="gad0-0" value="0"><label for="gad0-0">Not at all</label>
+        <input type="radio" name="gad0" id="gad0-1" value="1"><label for="gad0-1">Several days</label>
+        <input type="radio" name="gad0" id="gad0-2" value="2"><label for="gad0-2">More than half the days</label>
+        <input type="radio" name="gad0" id="gad0-3" value="3"><label for="gad0-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>2. Not being able to stop or control worrying</p>
+      <div class="likert">
+        <input type="radio" name="gad1" id="gad1-0" value="0"><label for="gad1-0">Not at all</label>
+        <input type="radio" name="gad1" id="gad1-1" value="1"><label for="gad1-1">Several days</label>
+        <input type="radio" name="gad1" id="gad1-2" value="2"><label for="gad1-2">More than half the days</label>
+        <input type="radio" name="gad1" id="gad1-3" value="3"><label for="gad1-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>3. Worrying too much about different things</p>
+      <div class="likert">
+        <input type="radio" name="gad2" id="gad2-0" value="0"><label for="gad2-0">Not at all</label>
+        <input type="radio" name="gad2" id="gad2-1" value="1"><label for="gad2-1">Several days</label>
+        <input type="radio" name="gad2" id="gad2-2" value="2"><label for="gad2-2">More than half the days</label>
+        <input type="radio" name="gad2" id="gad2-3" value="3"><label for="gad2-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>4. Trouble relaxing</p>
+      <div class="likert">
+        <input type="radio" name="gad3" id="gad3-0" value="0"><label for="gad3-0">Not at all</label>
+        <input type="radio" name="gad3" id="gad3-1" value="1"><label for="gad3-1">Several days</label>
+        <input type="radio" name="gad3" id="gad3-2" value="2"><label for="gad3-2">More than half the days</label>
+        <input type="radio" name="gad3" id="gad3-3" value="3"><label for="gad3-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>5. Being so restless that it is hard to sit still</p>
+      <div class="likert">
+        <input type="radio" name="gad4" id="gad4-0" value="0"><label for="gad4-0">Not at all</label>
+        <input type="radio" name="gad4" id="gad4-1" value="1"><label for="gad4-1">Several days</label>
+        <input type="radio" name="gad4" id="gad4-2" value="2"><label for="gad4-2">More than half the days</label>
+        <input type="radio" name="gad4" id="gad4-3" value="3"><label for="gad4-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>6. Becoming easily annoyed or irritable</p>
+      <div class="likert">
+        <input type="radio" name="gad5" id="gad5-0" value="0"><label for="gad5-0">Not at all</label>
+        <input type="radio" name="gad5" id="gad5-1" value="1"><label for="gad5-1">Several days</label>
+        <input type="radio" name="gad5" id="gad5-2" value="2"><label for="gad5-2">More than half the days</label>
+        <input type="radio" name="gad5" id="gad5-3" value="3"><label for="gad5-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+    <div class="question">
+      <p>7. Feeling afraid as if something awful might happen</p>
+      <div class="likert">
+        <input type="radio" name="gad6" id="gad6-0" value="0"><label for="gad6-0">Not at all</label>
+        <input type="radio" name="gad6" id="gad6-1" value="1"><label for="gad6-1">Several days</label>
+        <input type="radio" name="gad6" id="gad6-2" value="2"><label for="gad6-2">More than half the days</label>
+        <input type="radio" name="gad6" id="gad6-3" value="3"><label for="gad6-3">Nearly every day</label>
+      </div>
+      <div class="required-warning">Required</div>
+    </div>
+  </div>
+
+  <!-- Domain Priority Ranking -->
+  <div class="section">
+    <h2>Domain Priority Ranking</h2>
+    <p>Drag and drop the domains to rank them from most important (top) to least important (bottom) right now.</p>
+    <ul id="ranking-list" class="sortable-list">
+      <li draggable="true" data-domain="0" class="ranking-item">Environmental / Material</li>
+      <li draggable="true" data-domain="1" class="ranking-item">Physical / Somatic</li>
+      <li draggable="true" data-domain="2" class="ranking-item">Relational / Social</li>
+      <li draggable="true" data-domain="3" class="ranking-item">Cognitive / Intellectual</li>
+      <li draggable="true" data-domain="4" class="ranking-item">Belief / Existential</li>
+    </ul>
+    <div class="required-warning" id="warn-ranking" style="display: none;">Please rank all domains.</div>
+  </div>
+
+  <div style="text-align: center;">
+    <button onclick="submitForm()">Submit Responses</button>
+  </div>
+
+  <footer>© 2025 Eric Smith, D.O. – Proprietary research tool. Unauthorized use prohibited.</footer>
+
+ <script>
+  // Drag-and-drop logic (unchanged from your version)
+  let draggedItem = null;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const list = document.getElementById('ranking-list');
+
+    list.addEventListener('dragstart', function (e) {
+      if (e.target.classList.contains('ranking-item')) {
+        draggedItem = e.target;
+        e.target.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', '');
+      }
+    });
+
+    list.addEventListener('dragend', function (e) {
+      if (e.target.classList.contains('ranking-item')) {
+        e.target.classList.remove('dragging');
+        document.querySelectorAll('.ranking-item').forEach(item => item.classList.remove('over'));
+      }
+    });
+
+    list.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      const afterElement = getDragAfterElement(list, e.clientY);
+      const dragging = document.querySelector('.dragging');
+      if (afterElement == null) {
+        list.appendChild(dragging);
+      } else {
+        list.insertBefore(dragging, afterElement);
+      }
+    });
+
+    list.addEventListener('dragenter', function (e) {
+      if (e.target.classList.contains('ranking-item')) {
+        e.target.classList.add('over');
+      }
+    });
+
+    list.addEventListener('dragleave', function (e) {
+      if (e.target.classList.contains('ranking-item')) {
+        e.target.classList.remove('over');
+      }
+    });
+
+    list.addEventListener('drop', function (e) {
+      e.preventDefault();
+      document.querySelectorAll('.ranking-item').forEach(item => item.classList.remove('over'));
+    });
+  });
+
+  function getDragAfterElement(container, y) {
+    const draggableElements = [...container.querySelectorAll('.ranking-item:not(.dragging)')];
+    return draggableElements.reduce((closest, child) => {
+      const box = child.getBoundingClientRect();
+      const offset = y - box.top - box.height / 2;
+      if (offset < 0 && offset > closest.offset) {
+        return { offset: offset, element: child };
+      } else {
+        return closest;
+      }
+    }, { offset: Number.NEGATIVE_INFINITY }).element;
+  }
+
+  function submitForm() {
+    let valid = true;
+
+    // Validate all radio questions and selects
+    document.querySelectorAll('.question').forEach(q => {
+      const radios = q.querySelectorAll('input[type="radio"]');
+      const select = q.querySelector('select');
+      const hasRadio = Array.from(radios).some(r => r.checked);
+      const hasSelect = select ? select.value !== '' : true;
+      if ((!hasRadio && !select) || (select && !hasSelect)) {
+        q.querySelector('.required-warning').style.display = 'block';
+        valid = false;
+      } else {
+        q.querySelector('.required-warning').style.display = 'none';
+      }
+    });
+
+    // Validate ranking list has 5 items
+    const rankingItems = document.querySelectorAll('#ranking-list .ranking-item');
+    if (rankingItems.length !== 5) {
+      document.getElementById('warn-ranking').style.display = 'block';
+      valid = false;
+    } else {
+      document.getElementById('warn-ranking').style.display = 'none';
+    }
+
+    if (!valid) {
+      alert('Please complete all required questions and rank the domains.');
+      return;
+    }
+
+    // Collect all raw data
+    const raw = {
+      desm: Array(5).fill().map(() => []),
+      phq: Array(9).fill('missing'),
+      gad: Array(7).fill('missing'),
+      desired: [],
+      timestamp: new Date().toLocaleString()
+    };
+
+    // DESM Likert (6 questions per domain) + strongest + care
+    for (let d = 0; d < 5; d++) {
+      // 6 Likert questions
+      for (let q = 0; q < 6; q++) {
+        raw.desm[d].push(getValue(`d${d}q${q}`) || 'missing');
+      }
+      // Strongest/most important dropdown (index 0–5)
+      raw.desm[d].push(getValue(`d${d}-strongest`) || 'missing');
+      // Care response ("fine", "more", "less")
+      raw.desm[d].push(getValue(`d${d}-care`) || 'missing');
+    }
+
+    // PHQ-9 (9 questions)
+    for (let i = 0; i < 9; i++) {
+      raw.phq[i] = getValue(`phq${i}`) || 'missing';
+    }
+
+    // GAD-7 (7 questions)
+    for (let i = 0; i < 7; i++) {
+      raw.gad[i] = getValue(`gad${i}`) || 'missing';
+    }
+
+    // Desired ranks from drag-and-drop order (top = most important)
+    rankingItems.forEach(item => {
+      raw.desired.push(parseInt(item.dataset.domain));
+    });
+
+    const json = JSON.stringify(raw);
+    const encoded = encodeURIComponent(json);
+
+    // Google Form pre-fill
+    const formId = '1FAIpQLSdj7S2ecolDdPmfYb1ps2bD95hbAahWuitwnz6b_hty4hsuNg';
+    const entryId = 'entry.1117152312'; // ← REPLACE WITH YOUR ACTUAL ENTRY ID
+
+    const url = `https://docs.google.com/forms/d/e/${formId}/viewform?usp=pp_url&${entryId}=${encoded}`;
+    window.open(url, '_blank');
+    alert('All responses ready. Form opening in new tab. Submit there.');
+  }
+
+  function getValue(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked, select[name="${name}"]`);
+    return el ? el.value : null;
+  }
+</script>
+</body>
+</html>
